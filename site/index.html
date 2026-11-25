@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FieldLu — 把重复的事交给代码</title>
+<meta name="description" content="FieldLu 个人主页：学习平台自动化、课程资料工程、AI 工作流。把重复的事交给代码。" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1224; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+    --txt:#e8eefc; --dim:#8f9cb8; --cyan:#38e1ff; --violet:#8b7bff; --pink:#ff7bd5; --lime:#9dff6b;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- 背景 ---------- */
+  .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .bgfx .grid{
+    position:absolute;inset:-20%;
+    background-image:linear-gradient(rgba(120,160,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.06) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 28%,#000 0%,transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at 50% 28%,#000 0%,transparent 72%);
+  }
+  .bgfx .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .g1{width:620px;height:620px;left:-160px;top:-220px;background:radial-gradient(circle,#1f6bff,transparent 65%)}
+  .g2{width:560px;height:560px;right:-180px;top:60px;background:radial-gradient(circle,#7b3bff,transparent 65%)}
+  .g3{width:520px;height:520px;left:32%;top:520px;background:radial-gradient(circle,#00d5c8,transparent 68%);opacity:.28}
+
+  /* ---------- 顶栏 ---------- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+  .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px rgba(56,225,255,.85)}
+  .navlinks{display:flex;gap:22px;font-size:14px;color:var(--dim)}
+  .navlinks a:hover{color:#fff}
+  .navlinks .navsup{color:#ffc7ea;font-weight:700;padding:6px 13px;border-radius:999px;
+    border:1px solid rgba(255,123,213,.45);background:rgba(255,123,213,.1)}
+  .navlinks .navsup:hover{color:#fff;border-color:rgba(255,123,213,.9);background:rgba(255,123,213,.2);box-shadow:0 0 22px -6px rgba(255,123,213,.8)}
+  @media(max-width:720px){.navlinks{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:86px 0 24px;position:relative}
+  .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+  h1.name{
+    font-size:clamp(52px,9vw,104px);line-height:.95;margin:0 0 6px;letter-spacing:-.035em;font-weight:800;
+    background:linear-gradient(96deg,#fff 12%,#b9d4ff 42%,#8b7bff 78%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .handle{font-family:var(--mono);font-size:15px;color:var(--cyan);opacity:.9;margin-bottom:22px}
+  .lead{font-size:clamp(17px,2.2vw,21px);color:#c3cee6;max-width:620px;margin:0 0 8px;font-weight:600}
+  .lead small{display:block;font-size:15px;color:var(--dim);font-weight:400;margin-top:10px;line-height:1.8}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:11px;font-size:14.5px;font-weight:650;
+    border:1px solid var(--line);background:var(--card);transition:.22s;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px);border-color:rgba(140,180,255,.42);background:rgba(255,255,255,.08)}
+  .btn.primary{background:linear-gradient(120deg,#2f6bff,#8b5cff);border:0;color:#fff;box-shadow:0 14px 34px -14px rgba(80,110,255,.95)}
+  .btn.primary:hover{box-shadow:0 18px 40px -12px rgba(120,110,255,1)}
+  .btn .ico{font-size:15px}
+  .btn.afd-hero{border-color:rgba(255,123,213,.55);background:rgba(255,123,213,.12);color:#ffd6ee;font-weight:700}
+  .btn.afd-hero:hover{border-color:rgba(255,123,213,.95);background:rgba(255,123,213,.22);box-shadow:0 14px 34px -16px rgba(255,123,213,.95)}
+
+  /* 终端卡片 */
+  .term{
+    margin-top:56px;border-radius:16px;border:1px solid var(--line);overflow:hidden;
+    background:linear-gradient(180deg,rgba(18,26,46,.96),rgba(9,14,27,.96));
+    box-shadow:0 40px 90px -50px rgba(0,0,0,1),0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .termbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .termbar i{width:11px;height:11px;border-radius:50%;display:block}
+  .r{background:#ff5f57}.y{background:#febc2e}.gg{background:#28c840}
+  .termbar span{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .termbody{padding:22px 22px 26px;font-family:var(--mono);font-size:13.5px;line-height:2.05;overflow-x:auto}
+  .termbody .p{color:var(--lime)}
+  .termbody .c{color:var(--dim)}
+  .termbody .k{color:var(--cyan)}
+  .termbody .v{color:#ffd479}
+  .termbody .s{color:#ff9ecb}
+  .caret{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- 统计 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--card);transition:.25s}
+  .stat:hover{border-color:rgba(140,180,255,.35);transform:translateY(-3px)}
+  .stat b{display:block;font-size:29px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .stat span{font-size:11.5px;letter-spacing:.16em;color:var(--dim);font-family:var(--mono);text-transform:uppercase}
+  @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- 区块 ---------- */
+  section{padding:78px 0 0}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+  .sechead h2{font-size:clamp(24px,3.4vw,32px);margin:0;letter-spacing:-.02em}
+  .sechead .no{font-family:var(--mono);font-size:13px;color:var(--cyan);opacity:.8}
+  .sechead p{margin:0;color:var(--dim);font-size:14.5px;width:100%}
+
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.cards3{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);position:relative;overflow:hidden;transition:.28s}
+  .card::after{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;
+    background:linear-gradient(140deg,rgba(56,225,255,.5),transparent 42%,rgba(139,123,255,.5));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.28s;pointer-events:none}
+  .card:hover{transform:translateY(-4px);background:rgba(255,255,255,.065)}
+  .card:hover::after{opacity:1}
+  .card h3{margin:14px 0 10px;font-size:18px}
+  .card .em{font-size:22px}
+  .card p{margin:0;color:#a9b6cf;font-size:14.5px;line-height:1.85}
+
+  /* 项目行 */
+  .plist{display:grid;gap:12px}
+  .prow{
+    display:grid;grid-template-columns:1.05fr 1.9fr auto;gap:20px;align-items:center;
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);transition:.25s
+  }
+  .prow:hover{transform:translateX(3px);border-color:rgba(140,180,255,.38);background:rgba(255,255,255,.07)}
+  .prow .pn{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:9px}
+  .prow .pn i{font-style:normal;font-size:16px}
+  .prow .pd{color:#a9b6cf;font-size:14px}
+  .prow .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .prow .go{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;color:var(--cyan);white-space:nowrap}
+  .prow .go:hover{color:#fff}
+  @media(max-width:860px){
+    .prow{grid-template-columns:1fr;gap:10px}
+    .prow .go{justify-content:flex-start}
+  }
+
+  /* 工具链 */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:#c3cee6;transition:.2s}
+  .chip:hover{color:#fff;border-color:rgba(56,225,255,.5);background:rgba(56,225,255,.1)}
+
+  /* 支持 · 醒目横幅 */
+  .support{margin-top:46px;border-radius:22px;padding:2px;position:relative;
+    background:linear-gradient(120deg,rgba(255,123,213,.85),rgba(139,123,255,.75) 42%,rgba(56,225,255,.8));
+    box-shadow:0 0 70px -22px rgba(255,123,213,.85),0 0 40px -24px rgba(56,225,255,.9)}
+  .support .inner{border-radius:20px;padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+    background:radial-gradient(130% 160% at 0% 0%,rgba(255,123,213,.16),transparent 58%),radial-gradient(130% 160% at 100% 100%,rgba(56,225,255,.14),transparent 58%),#0b1224}
+  .support .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
+    color:#ffd0ec;text-transform:uppercase;margin-bottom:12px}
+  .support .badge i{width:8px;height:8px;border-radius:50%;background:#ff7bd5;box-shadow:0 0 12px #ff7bd5;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+  .support h3{margin:0 0 10px;font-size:clamp(21px,2.8vw,27px);letter-spacing:-.02em}
+  .support h3 em{font-style:normal;background:linear-gradient(96deg,#ff9ee4,#b7a6ff 55%,#7de8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .support p{margin:0;color:#a9b6cf;font-size:14.5px;max-width:560px}
+  .support .cta{margin:0}
+  .support .btn.afd{background:linear-gradient(120deg,#ff5fa2,#b46bff);border:0;color:#fff;font-size:15.5px;padding:14px 26px;
+    box-shadow:0 16px 40px -14px rgba(255,95,162,.95)}
+  .support .btn.afd:hover{box-shadow:0 20px 46px -12px rgba(255,95,162,1)}
+  @media(max-width:720px){.support .inner{padding:24px}}
+
+  footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:#fff}
+
+  /* 进场（默认可见，仅在 JS 就绪时启用动画，避免白屏） */
+  .rv{opacity:1;transform:none}
+  html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="bgfx">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="grid"></div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot"></span>FieldLu</a>
+    <nav class="navlinks">
+      <a href="#support" class="navsup">☕ 支持我</a>
+      <a href="#doing">我在做什么</a>
+      <a href="#projects">精选项目</a>
+      <a href="#stack">工具链</a>
+      <a href="https://gitee.com/fieldlu" target="_blank" rel="noopener">Gitee ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="kicker rv">Personal Site / Toolsmith / EST. 2023</div>
+    <h1 class="name rv">FieldLu</h1>
+    <div class="handle rv">@fieldlu · 独立开发者</div>
+    <p class="lead rv">
+      把重复的事交给代码。
+      <small>有人看到「手动点一百次」的流程会忍着点完，我会先想：这东西能不能写个脚本干掉？<br />这个站上的东西，没有一个是练手 demo —— 先有痛点，再有代码。</small>
+    </p>
+    <div class="cta rv">
+      <a class="btn primary" href="#projects"><span class="ico">🚀</span>看看做了什么</a>
+      <a class="btn" href="https://gitee.com/fieldlu" target="_blank" rel="noopener"><span class="ico">🧑‍💻</span>Gitee 主页</a>
+      <a class="btn afd-hero" href="#support"><span class="ico">💖</span>爱发电支持</a>
+    </div>
+
+    <div class="term rv">
+      <div class="termbar"><i class="r"></i><i class="y"></i><i class="gg"></i><span>fieldlu ~ git</span></div>
+      <div class="termbody">
+<span class="p">$</span> <span class="k">git</span> log --oneline -3<br />
+<span class="c">7ac63a6</span> update notice.json<br />
+<span class="c">38cb85d</span> 修下载卡在 0%<br />
+<span class="c">dfa726c</span> feat: course-review-materials 1.1<br />
+<span class="p">$</span> <span class="k">whoami</span><br />
+<span class="v">FieldLu</span> · <span class="s">"学习平台自动化 / 课程资料工程 / AI 工作流"</span><br />
+<span class="p">$</span> <span class="caret"></span>
+      </div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><b>11</b><span>Repositories</span></div>
+      <div class="stat"><b>8</b><span>Public</span></div>
+      <div class="stat"><b>764</b><span>Commits / 1Y</span></div>
+      <div class="stat"><b>11</b><span>Day Streak</span></div>
+    </div>
+  </div>
+
+  <section id="support" class="wrap">
+    <div class="support rv">
+      <div class="inner">
+        <div>
+          <div class="badge"><i></i>Support · 爱发电</div>
+          <h3>这些工具帮你省了时间？<em>请我喝杯咖啡 ☕</em></h3>
+          <p>脚本都是自己踩坑踩出来的，维护要时间。打赏一杯，或者只是去点个 Star，都算支持。</p>
+        </div>
+        <div class="cta">
+          <a class="btn afd" href="https://ifdian.net/a/blankarios" target="_blank" rel="noopener">💖 爱发电支持 →</a>
+          <a class="btn" href="https://gitee.com/fieldlu" target="_blank" rel="noopener">⭐ 去点 Star</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doing" class="wrap">
+    <div class="sechead rv"><span class="no">01</span><h2>我在做什么</h2></div>
+    <div class="cards3">
+      <div class="card rv">
+        <div class="em">🤖</div>
+        <h3>学习平台自动化</h3>
+        <p>课件批量下载、作业导出 Word、视频文档自动播放、学情汇总、断线自动重连。把人从「必须点、必须等、必须刷」里捞出来。</p>
+      </div>
+      <div class="card rv">
+        <div class="em">📚</div>
+        <h3>课程资料工程</h3>
+        <p>教材与课件 → 可背诵的复习笔记 / 可导入的题库。Markdown 出稿、Word/PDF 合订、按图号抓图、题目校验与装配。</p>
+      </div>
+      <div class="card rv">
+        <div class="em">🧩</div>
+        <h3>AI 工作流</h3>
+        <p>把「做一份 PPT」「出一套复习资料」这类重复流程，封装成可复用的 Agent Skill，让 AI 按标准干活而不是随机发挥。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="sechead rv"><span class="no">02</span><h2>精选项目</h2><p>能装即用的放前面，剩下的在仓库里。</p></div>
+    <div class="plist">
+      <div class="prow rv">
+        <div class="pn"><i>📚</i>超星学习通课程资源助手</div>
+        <div class="pd">自动发现课程里的 PPT / PDF / Word / 教学视频与章节测验、作业、考试，按目录树分组，单个与批量下载、题目导出 Word。</div>
+        <a class="go" href="https://scriptcat.org/zh-CN/script-show-page/9152" target="_blank" rel="noopener">ScriptCat 安装 →</a>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>✨</i>小雅辅助工具</div>
+        <div class="pd">功能最全的小雅脚本：课件批量下载、作业导出 Word、AI 作答、视频文档自动播放、学情总览，装完即用。</div>
+        <a class="go" href="https://scriptcat.org/zh-CN/script-show-page/5881" target="_blank" rel="noopener">ScriptCat 安装 →</a>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>🛰️</i>小雅课程学习助手</div>
+        <div class="pd">后台按平台节奏上报学习记录，网页控制台一点就能操作，多账号支持。</div>
+        <a class="go" href="https://gitee.com/fieldlu/xiaoya-idle" target="_blank" rel="noopener">仓库 →</a>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>🧱</i>课程资料工程 Skill</div>
+        <div class="pd">教材课件 → 复习笔记与题库的全流程：Markdown 出稿、Word/PDF 合订本、题库校验与装配、按图号抓图。</div>
+        <span class="tag">私有 · Agent Skill</span>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>✍️</i>手写归档</div>
+        <div class="pd">文字一键转手写笔迹，输出 .hinote / PDF / JPG，纯前端零依赖。</div>
+        <a class="go" href="https://gitee.com/fieldlu/xy-handwriting-archive" target="_blank" rel="noopener">仓库 →</a>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>⏰</i>作业提醒助手</div>
+        <div class="pd">Windows 桌面小软件，待完成作业直接贴在桌面上，截止前提醒。</div>
+        <a class="go" href="https://gitee.com/fieldlu/xiaoya-reminder-assistant" target="_blank" rel="noopener">仓库 →</a>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>🌐</i>校园网自动登录</div>
+        <div class="pd">双网自动登录与断线保活，开机即连。</div>
+        <a class="go" href="https://gitee.com/fieldlu/whut-campus-login" target="_blank" rel="noopener">仓库 →</a>
+      </div>
+      <div class="prow rv">
+        <div class="pn"><i>🎞️</i>PPT 制作技能</div>
+        <div class="pd">把「做一份像样的 PPT」拆成可复用的技能：标准 / 引擎操作 / 视觉验收。</div>
+        <a class="go" href="https://gitee.com/fieldlu/whutpptskills" target="_blank" rel="noopener">仓库 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="wrap">
+    <div class="sechead rv"><span class="no">03</span><h2>工具链</h2></div>
+    <div class="chips rv">
+      <span class="chip">JavaScript</span>
+      <span class="chip">Tampermonkey</span>
+      <span class="chip">Node.js</span>
+      <span class="chip">Python</span>
+      <span class="chip">Agent Skill</span>
+      <span class="chip">Playwright</span>
+      <span class="chip">Windows</span>
+      <span class="chip">Git</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <div>© <span id="yr">2025</span> FieldLu · 把重复的事交给代码</div>
+      <div>
+        <a href="https://gitee.com/fieldlu" target="_blank" rel="noopener">Gitee</a> ·
+        <a href="https://ifdian.net/a/blankarios" target="_blank" rel="noopener">爱发电</a> ·
+        <a href="https://scriptcat.org/zh-CN/script-show-page/5881" target="_blank" rel="noopener">ScriptCat</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if(!location.hash) window.scrollTo(0,0);
+  const rvs = [...document.querySelectorAll('.rv')];
+  rvs.forEach((el,i)=>{ el.style.transitionDelay = Math.min(i*30, 240) + 'ms'; });
+  // 首屏元素直接显示，其余滚动进场
+  const vh = window.innerHeight;
+  rvs.forEach(el=>{ if(el.getBoundingClientRect().top < vh*1.05) el.classList.add('in'); });
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+  rvs.forEach(el=>{ if(!el.classList.contains('in')) io.observe(el); });
+</script>
+</body>
+</html>
