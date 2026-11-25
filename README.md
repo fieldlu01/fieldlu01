@@ -1,6 +1,6 @@
 <div align="center">
 
-![FieldLu](./assets/banner.jpg)
+<img src="./assets/banner.jpg" alt="FieldLu" width="100%" />
 
 <br/>
 
@@ -10,7 +10,7 @@
 
 <br/>
 
-![JavaScript](./assets/chip-js.svg) ![Tampermonkey](./assets/chip-tm.svg) ![Node.js](./assets/chip-node.svg) ![Python](./assets/chip-py.svg) ![Agent Skill](./assets/chip-skill.svg) ![Windows](./assets/chip-win.svg)
+
 
 </div>
 
