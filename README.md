@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" alt="FieldLu" width="100%" />
+![FieldLu](./assets/banner.jpg)
 
 <br/>
 
@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="./assets/chip-js.svg" height="30" alt="JavaScript" /> <img src="./assets/chip-tm.svg" height="30" alt="Tampermonkey" /> <img src="./assets/chip-node.svg" height="30" alt="Node.js" /> <img src="./assets/chip-py.svg" height="30" alt="Python" /> <img src="./assets/chip-skill.svg" height="30" alt="Agent Skill" /> <img src="./assets/chip-win.svg" height="30" alt="Windows" />
+![JavaScript](./assets/chip-js.svg) ![Tampermonkey](./assets/chip-tm.svg) ![Node.js](./assets/chip-node.svg) ![Python](./assets/chip-py.svg) ![Agent Skill](./assets/chip-skill.svg) ![Windows](./assets/chip-win.svg)
 
 </div>
 
@@ -54,10 +54,10 @@
 
 ### 主力
 
-| 项目 | 它解决什么 | 形态 |
+| 项目 | 它解决什么 | 装它 |
 | :--- | :--- | :--- |
-| **[超星学习通课程资源助手](https://gitee.com/fieldlu/chaoxing-course-helper)** | 自动扫描章节 / 资料 / 作业 / 考试 / 随堂练习，按目录树分组整理，文档与视频批量下载、题目一键导出 | JavaScript |
-| **[小雅脚本资源](https://gitee.com/fieldlu/xy-script-assets)** | 课件批量下载 · 作业导出 Word · AI 作答 · 视频文档自动播放 · 学情总览，装完即用 | Tampermonkey |
+| **[超星学习通课程资源助手](https://scriptcat.org/zh-CN/script-show-page/9152)** | 自动发现课程里的 PPT / PDF / Word、教学视频与章节测验 / 作业 / 考试 / 随堂练习，按目录树分组，单个与批量下载、题目导出 Word | **[ScriptCat 安装 →](https://scriptcat.org/zh-CN/script-show-page/9152)** |
+| **[小雅辅助工具](https://scriptcat.org/zh-CN/script-show-page/5881)** | 功能最全的小雅脚本：课件批量下载 · 作业导出 Word · AI 作答 · 视频文档自动播放 · 学情总览，装完即用 | **[ScriptCat 安装 →](https://scriptcat.org/zh-CN/script-show-page/5881)** |
 | **[小雅课程学习助手](https://gitee.com/fieldlu/xiaoya-idle)** | 后台按平台节奏上报学习记录，网页控制台点一点就能操作，多账号支持 | 自动化 |
 | **课程资料工程 Skill**（私有） | 教材课件 → 复习笔记与题库的全流程：Markdown 出稿、Word/PDF 合订本、题库校验与装配、按图号抓图 | Agent Skill |
 
