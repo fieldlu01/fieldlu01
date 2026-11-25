@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" alt="FieldLu" width="100%" />
+<img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/banner.jpg" alt="FieldLu" width="100%" />
 
 <br/>
 
