@@ -1,10 +1,6 @@
 <div align="center">
 
-![ext](https://img.shields.io/badge/test-ok-blue)
-
 <img src="./assets/banner.jpg" alt="FieldLu" width="100%" />
-
-![local](./assets/banner.jpg)
 
 <br/>
 
@@ -14,7 +10,7 @@
 
 <br/>
 
-
+<img src="./assets/chip-js.svg" height="30" alt="JavaScript" /> <img src="./assets/chip-tm.svg" height="30" alt="Tampermonkey" /> <img src="./assets/chip-node.svg" height="30" alt="Node.js" /> <img src="./assets/chip-py.svg" height="30" alt="Python" /> <img src="./assets/chip-skill.svg" height="30" alt="Agent Skill" /> <img src="./assets/chip-win.svg" height="30" alt="Windows" />
 
 </div>
 
