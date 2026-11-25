@@ -1,6 +1,10 @@
 <div align="center">
 
+![ext](https://img.shields.io/badge/test-ok-blue)
+
 <img src="./assets/banner.jpg" alt="FieldLu" width="100%" />
+
+![local](./assets/banner.jpg)
 
 <br/>
 
