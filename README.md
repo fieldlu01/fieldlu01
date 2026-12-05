@@ -1,15 +1,17 @@
 <!--
   FieldLu · GitHub Profile README
   ────────────────────────────────────────────────────────────────
-  · 图片资源走 Gitee raw 绝对地址，因此在 Gitee 与 GitHub 都能正常显示。
-  · 迁移到 GitHub 时，把 https://gitee.com/fieldlu/fieldlu/raw/master 整体替换为
-    https://raw.githubusercontent.com/<用户名>/<用户名>/main 即可（assets/ 目录一起带走）。
+  · 图片全部走 GitHub raw 绝对地址（raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/），
+    GitHub 端由 camo 缓存，加载快且不依赖 Gitee 的访问速度；Gitee 端同样能正常显示。
+  · 本仓库是 Gitee 仓库的镜像，改 README/换图只需在 Gitee 侧提交，GitHub 会自动同步；
+    新增图片先放进 assets/，再按上面同样的地址引用即可。
+  · 徽章为 assets/badge-*.svg 本地文件（shields 风格但零第三方依赖），不再请求 img.shields.io。
   · 数据口径：2026-12-05 取自 Gitee API —— 9 个公开仓库 / 599 次提交 / 2 stars。
   · 维护约定：项目增减只动「精选项目」与「全部仓库」两节；「最近在忙」每月更新一次。
 -->
 
 <div align="center">
-  <a href="https://fieldlu.top"><img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/banner.jpg" alt="FieldLu — 独立开发者 · 自动化 · 资料工程" width="100%" /></a>
+  <a href="https://fieldlu.top"><img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/banner.jpg" alt="FieldLu — 独立开发者 · 自动化 · 资料工程" width="100%" /></a>
 </div>
 
 <div align="center">
@@ -17,11 +19,11 @@
   <b>把重复的事交给代码。</b><br />
   <sub>学习平台自动化 · 课程资料工程 · AI Agent 技能</sub>
   <br /><br />
-  <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-js.svg" height="28" alt="JavaScript" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-tm.svg" height="28" alt="Tampermonkey" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-node.svg" height="28" alt="Node.js" /><br />
-  <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-py.svg" height="28" alt="Python" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-skill.svg" height="28" alt="Agent Skill" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-win.svg" height="28" alt="Windows" />
+  <img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/chip-js.svg" height="28" alt="JavaScript" /> <img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/chip-tm.svg" height="28" alt="Tampermonkey" /> <img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/chip-node.svg" height="28" alt="Node.js" /><br />
+  <img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/chip-py.svg" height="28" alt="Python" /> <img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/chip-skill.svg" height="28" alt="Agent Skill" /> <img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/chip-win.svg" height="28" alt="Windows" />
   <br /><br />
-  <a href="https://fieldlu.top"><img src="https://img.shields.io/badge/fieldlu.top-%E4%B8%AA%E4%BA%BA%E4%B8%BB%E9%A1%B5-2f6bff?style=flat-square&logo=cloudflare&logoColor=white" alt="个人主页" /></a> <a href="https://gitee.com/fieldlu"><img src="https://img.shields.io/badge/Gitee-fieldlu-C71D23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee" /></a><br />
-  <a href="https://scriptcat.org/zh-CN/script-show-page/9152"><img src="https://img.shields.io/badge/ScriptCat-2%20%E4%B8%AA%E8%84%9A%E6%9C%AC-F28D1A?style=flat-square&logo=tampermonkey&logoColor=white" alt="ScriptCat" /></a> <a href="https://fieldlu.top/rss.xml"><img src="https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
+  <a href="https://fieldlu.top"><img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/badge-site.svg" alt="个人主页" /></a> <a href="https://gitee.com/fieldlu"><img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/badge-gitee.svg" alt="Gitee" /></a><br />
+  <a href="https://scriptcat.org/zh-CN/script-show-page/9152"><img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/badge-scriptcat.svg" alt="ScriptCat" /></a> <a href="https://fieldlu.top/rss.xml"><img src="https://raw.githubusercontent.com/fieldlu01/fieldlu01/master/assets/badge-rss.svg" alt="RSS" /></a>
 </div>
 
 ---

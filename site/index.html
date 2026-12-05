@@ -44,9 +44,7 @@
   .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px rgba(56,225,255,.85)}
   .navlinks{display:flex;gap:22px;font-size:14px;color:var(--dim)}
   .navlinks a:hover{color:#fff}
-  .navlinks .navsup{color:#ffc7ea;font-weight:700;padding:6px 13px;border-radius:999px;
     border:1px solid rgba(255,123,213,.45);background:rgba(255,123,213,.1)}
-  .navlinks .navsup:hover{color:#fff;border-color:rgba(255,123,213,.9);background:rgba(255,123,213,.2);box-shadow:0 0 22px -6px rgba(255,123,213,.8)}
   @media(max-width:720px){.navlinks{display:none}}
 
   /* ---------- HERO ---------- */
@@ -69,8 +67,6 @@
   .btn.primary{background:linear-gradient(120deg,#2f6bff,#8b5cff);border:0;color:#fff;box-shadow:0 14px 34px -14px rgba(80,110,255,.95)}
   .btn.primary:hover{box-shadow:0 18px 40px -12px rgba(120,110,255,1)}
   .btn .ico{font-size:15px}
-  .btn.afd-hero{border-color:rgba(255,123,213,.55);background:rgba(255,123,213,.12);color:#ffd6ee;font-weight:700}
-  .btn.afd-hero:hover{border-color:rgba(255,123,213,.95);background:rgba(255,123,213,.22);box-shadow:0 14px 34px -16px rgba(255,123,213,.95)}
 
   /* 终端卡片 */
   .term{
@@ -144,25 +140,6 @@
     background:rgba(255,255,255,.04);color:#c3cee6;transition:.2s}
   .chip:hover{color:#fff;border-color:rgba(56,225,255,.5);background:rgba(56,225,255,.1)}
 
-  /* 支持 · 醒目横幅 */
-  .support{margin-top:46px;border-radius:22px;padding:2px;position:relative;
-    background:linear-gradient(120deg,rgba(255,123,213,.85),rgba(139,123,255,.75) 42%,rgba(56,225,255,.8));
-    box-shadow:0 0 70px -22px rgba(255,123,213,.85),0 0 40px -24px rgba(56,225,255,.9)}
-  .support .inner{border-radius:20px;padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
-    background:radial-gradient(130% 160% at 0% 0%,rgba(255,123,213,.16),transparent 58%),radial-gradient(130% 160% at 100% 100%,rgba(56,225,255,.14),transparent 58%),#0b1224}
-  .support .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
-    color:#ffd0ec;text-transform:uppercase;margin-bottom:12px}
-  .support .badge i{width:8px;height:8px;border-radius:50%;background:#ff7bd5;box-shadow:0 0 12px #ff7bd5;animation:pulse 1.8s infinite}
-  @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
-  .support h3{margin:0 0 10px;font-size:clamp(21px,2.8vw,27px);letter-spacing:-.02em}
-  .support h3 em{font-style:normal;background:linear-gradient(96deg,#ff9ee4,#b7a6ff 55%,#7de8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .support p{margin:0;color:#a9b6cf;font-size:14.5px;max-width:560px}
-  .support .cta{margin:0}
-  .support .btn.afd{background:linear-gradient(120deg,#ff5fa2,#b46bff);border:0;color:#fff;font-size:15.5px;padding:14px 26px;
-    box-shadow:0 16px 40px -14px rgba(255,95,162,.95)}
-  .support .btn.afd:hover{box-shadow:0 20px 46px -12px rgba(255,95,162,1)}
-  @media(max-width:720px){.support .inner{padding:24px}}
-
   footer{margin-top:70px;padding:34px 0 46px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a:hover{color:#fff}
@@ -184,7 +161,6 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="dot"></span>FieldLu</a>
     <nav class="navlinks">
-      <a href="#support" class="navsup">☕ 支持我</a>
       <a href="#doing">我在做什么</a>
       <a href="#projects">精选项目</a>
       <a href="#stack">工具链</a>
@@ -205,21 +181,6 @@
     <div class="cta rv">
       <a class="btn primary" href="#projects"><span class="ico">🚀</span>看看做了什么</a>
       <a class="btn" href="https://gitee.com/fieldlu" target="_blank" rel="noopener"><span class="ico">🧑‍💻</span>Gitee 主页</a>
-      <a class="btn afd-hero" href="#support"><span class="ico">💖</span>爱发电支持</a>
-    </div>
-
-    <div class="support rv" id="support" style="margin-top:34px">
-      <div class="inner">
-        <div>
-          <div class="badge"><i></i>Support · 爱发电</div>
-          <h3>这些工具帮你省了时间？<em>请我喝杯咖啡 ☕</em></h3>
-          <p>脚本都是自己踩坑踩出来的，维护要时间。打赏一杯，或者只是去点个 Star，都算支持。</p>
-        </div>
-        <div class="cta">
-          <a class="btn afd" href="https://ifdian.net/a/blankarios" target="_blank" rel="noopener">💖 爱发电支持 →</a>
-          <a class="btn" href="https://gitee.com/fieldlu" target="_blank" rel="noopener">⭐ 去点 Star</a>
-        </div>
-      </div>
     </div>
 
     <div class="term rv">
@@ -329,7 +290,6 @@
       <div>© <span id="yr">2025</span> FieldLu · 把重复的事交给代码</div>
       <div>
         <a href="https://gitee.com/fieldlu" target="_blank" rel="noopener">Gitee</a> ·
-        <a href="https://ifdian.net/a/blankarios" target="_blank" rel="noopener">爱发电</a> ·
         <a href="https://scriptcat.org/zh-CN/script-show-page/5881" target="_blank" rel="noopener">ScriptCat</a>
       </div>
     </footer>
