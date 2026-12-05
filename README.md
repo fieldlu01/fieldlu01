@@ -17,9 +17,10 @@
   <b>把重复的事交给代码。</b><br />
   <sub>学习平台自动化 · 课程资料工程 · AI Agent 技能</sub>
   <br /><br />
-  <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-js.svg" height="28" alt="JavaScript" />&nbsp;<img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-tm.svg" height="28" alt="Tampermonkey" />&nbsp;<img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-node.svg" height="28" alt="Node.js" />&nbsp;<img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-py.svg" height="28" alt="Python" />&nbsp;<img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-skill.svg" height="28" alt="Agent Skill" />&nbsp;<img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-win.svg" height="28" alt="Windows" />
+  <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-js.svg" height="28" alt="JavaScript" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-tm.svg" height="28" alt="Tampermonkey" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-node.svg" height="28" alt="Node.js" /><br />
+  <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-py.svg" height="28" alt="Python" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-skill.svg" height="28" alt="Agent Skill" /> <img src="https://gitee.com/fieldlu/fieldlu/raw/master/assets/chip-win.svg" height="28" alt="Windows" />
   <br /><br />
-  <a href="https://fieldlu.top"><img src="https://img.shields.io/badge/fieldlu.top-%E4%B8%AA%E4%BA%BA%E4%B8%BB%E9%A1%B5-2f6bff?style=flat-square&logo=cloudflare&logoColor=white" alt="个人主页" /></a> <a href="https://gitee.com/fieldlu"><img src="https://img.shields.io/badge/Gitee-fieldlu-C71D23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee" /></a> <a href="https://scriptcat.org/zh-CN/script-show-page/9152"><img src="https://img.shields.io/badge/ScriptCat-2%20%E4%B8%AA%E8%84%9A%E6%9C%AC-F28D1A?style=flat-square&logo=tampermonkey&logoColor=white" alt="ScriptCat" /></a> <a href="https://afdian.com/a/blankarios"><img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%AF%B7%E6%88%91%E5%96%9D%E6%9D%AF%E6%B0%B4-946CE6?style=flat-square" alt="爱发电" /></a> <a href="https://fieldlu.top/rss.xml"><img src="https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
+  <a href="https://fieldlu.top"><img src="https://img.shields.io/badge/fieldlu.top-%E4%B8%AA%E4%BA%BA%E4%B8%BB%E9%A1%B5-2f6bff?style=flat-square&logo=cloudflare&logoColor=white" alt="个人主页" /></a> <a href="https://gitee.com/fieldlu"><img src="https://img.shields.io/badge/Gitee-fieldlu-C71D23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee" /></a> <a href="https://scriptcat.org/zh-CN/script-show-page/9152"><img src="https://img.shields.io/badge/ScriptCat-2%20%E4%B8%AA%E8%84%9A%E6%9C%AC-F28D1A?style=flat-square&logo=tampermonkey&logoColor=white" alt="ScriptCat" /></a> <a href="https://fieldlu.top/rss.xml"><img src="https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
 </div>
 
 ---
@@ -138,15 +139,10 @@ fieldlu/
 - **代码**　[gitee.com/fieldlu](https://gitee.com/fieldlu) —— 9 个公开仓库，脚本都在里面
 - **脚本商店**　[ScriptCat 9152](https://scriptcat.org/zh-CN/script-show-page/9152) · [ScriptCat 5881](https://scriptcat.org/zh-CN/script-show-page/5881) —— 点一下就能装
 - **订阅**　[RSS](https://fieldlu.top/rss.xml) —— 不定期更新，不灌水
-- **支持**　[爱发电](https://afdian.com/a/blankarios)
-
-## ☕ 如果这些工具帮你省下了时间
-
-> 代码是免费的，时间不是。用着顺手的话，可以去 **[爱发电](https://afdian.com/a/blankarios)** 请我喝一杯；或者只是留句「好用」，也够我高兴一阵。
 
 <div align="center">
   <br />
-  <a href="https://fieldlu.top"><b>个人主页</b></a> · <a href="https://fieldlu.top/works">作品</a> · <a href="https://fieldlu.top/posts">笔记</a> · <a href="https://fieldlu.top/about">关于</a> · <a href="https://gitee.com/fieldlu">Gitee</a> · <a href="https://afdian.com/a/blankarios">爱发电</a> · <a href="https://fieldlu.top/rss.xml">RSS</a>
+  <a href="https://fieldlu.top"><b>个人主页</b></a> · <a href="https://fieldlu.top/works">作品</a> · <a href="https://fieldlu.top/posts">笔记</a> · <a href="https://fieldlu.top/about">关于</a> · <a href="https://gitee.com/fieldlu">Gitee</a> · <a href="https://fieldlu.top/rss.xml">RSS</a>
   <br /><br />
   <sub>© 2026 FieldLu · 这个主页由 README 驱动 · 用 Markdown 和一点强迫症写成</sub>
 </div>
